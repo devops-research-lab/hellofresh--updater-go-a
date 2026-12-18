@@ -1,15 +1,4 @@
-# This workflow is centrally managed and generated from
-# https://github.com/hellofresh/github-automation/blob/master/modules/repository/shared-workflows/pr-peak-deployment-notification.yml
----
-name: "PR: Peak Deployment Notification"
-
-on:
-  pull_request:
-    types:
-      - closed
-    branches:
-      - master
-
+name: 'PR: Peak Deployment Notification'
 jobs:
   send-notification:
     if: github.event.pull_request.merged == true
@@ -18,3 +7,5 @@ jobs:
       pr_number: ${{ github.event.pull_request.number }}
       pr_title: ${{ github.event.pull_request.title }}
       pr_branch: ${{ github.event.pull_request.head.ref }}
+'on':
+  workflow_dispatch: null
